@@ -35,6 +35,12 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.6
+  dio: ^5.4.0
+  flutter_bloc: ^8.1.3
+  get_it: ^7.6.0
+  shared_preferences: ^2.2.2
+  shimmer: ^3.0.0
+  cached_network_image: ^3.3.1
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +69,9 @@ flutter:
     - assets/font/
     - assets/icons/
     - assets/images/SVG.png
+    - assets/images/Vector.png
+    - assets/images/loading.png
+    - assets/images/mm.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
@@ -80,7 +89,7 @@ flutter:
       fonts:
         - asset: assets/font/Cairo-Bold.ttf
         - asset: assets/font/Cairo-Regular.ttf       
-          weight: 700
+          
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

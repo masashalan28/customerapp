@@ -9,7 +9,10 @@ class AppColors {
   static const ggg = Color.fromARGB(236, 237, 206, 192);
   static const textSecondary2 = Color(0xFF4B5563);
   static const border = Color(0xFFE5E7EB);
+  static const strock = Color(0xFFE5E7EB);
   static const backgroundgrey = Color(0xFFF8F8F8);
   static const background = Colors.white;
   static const blackcolor = Colors.black;
+  static const redcolor = Color(0xffD9042B);
+  static const opencolor = Color(0xff12AB24);
 }

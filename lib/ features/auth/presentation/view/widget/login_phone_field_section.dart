@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../../../core/utils/app_style.dart';
 import '../../../../../core/widget/text_field.dart';
+
 class PhoneFieldSection extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -15,10 +15,9 @@ class PhoneFieldSection extends StatelessWidget {
     required this.nextFocus,
   });
 
-
   @override
   Widget build(BuildContext context) {
-    return  Column(
+    return Column(
       children: [
         const Align(
           alignment: Alignment.centerRight,
@@ -31,7 +30,8 @@ class PhoneFieldSection extends StatelessWidget {
         CustomTextField(
           controller: controller,
           focusNode: focusNode,
-          hint: "09X XXX XXXX",
+          hint: "9X XXX XXXX",
+          prefixText: "+963",
           prefixIcon: Icons.phone_android_rounded,
           keyboardType: TextInputType.phone,
           textInputAction: TextInputAction.next,

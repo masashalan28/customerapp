@@ -41,7 +41,7 @@ class RegisterFooter extends StatelessWidget {
                   ..onTap = () {
                     Navigator.pushNamed(
                       context,
-                      AppRouter.termsAndConditionsPage,
+                      AppRouter.privacyPolicyPage,
                     );
                   },
               ),

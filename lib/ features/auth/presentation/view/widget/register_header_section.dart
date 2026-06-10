@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/colors.dart';
+import '../../../../../core/utils/app_router.dart';
 import '../../../../../core/utils/app_style.dart';
 
 class RegisterHeaderSection extends StatelessWidget {
@@ -9,12 +10,23 @@ class RegisterHeaderSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Align(
+        Align(
           alignment: Alignment.topRight,
           child: CircleAvatar(
-            backgroundColor: AppColors.backgroundgrey,
-            child: Icon(Icons.arrow_forward, color: AppColors.textPrimary),
-          ),
+              backgroundColor: AppColors.backgroundgrey,
+              child: IconButton(
+                icon: const Icon(
+                  Icons.arrow_forward,
+                  color: AppColors.textPrimary,
+                ),
+                onPressed: () {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    AppRouter.loginPage,
+                    (route) => false,
+                  );
+                },
+              )),
         ),
         const SizedBox(height: 15),
         Container(

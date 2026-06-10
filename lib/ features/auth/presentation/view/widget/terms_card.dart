@@ -1,10 +1,12 @@
+import 'package:customerapp/core/utils/app_style.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/colors.dart';
+import '../../../../../core/widget/animations/animated_fade_slide.dart';
 
 class TermsCard extends StatelessWidget {
   final int number;
   final String title;
-  final String description;
+  final Widget description;
 
   const TermsCard({
     super.key,
@@ -28,48 +30,27 @@ class TermsCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontFamily: "Cairo",
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  height: 20 / 16,
-                  letterSpacing: 0,
-                  color: AppColors.textPrimary,
+              AnimatedFadeSlide(
+                delay: Duration(milliseconds: 100),
+                child: Text(
+                  title,
+                  style: AppTextStyles.subtitle,
                 ),
               ),
               const SizedBox(width: 8),
               CircleAvatar(
                 radius: 12,
                 backgroundColor: AppColors.ggg,
-                child: Text(
-                  "$number",
-                  style: const TextStyle(
-                    fontFamily: "Cairo",
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    height: 16 / 12,
-                    letterSpacing: 0,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
+                child: Text("$number",
+                    style: AppTextStyles.subtitle.copyWith(
+                      fontSize: 12,
+                    )),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          Text(
-            description,
-            textAlign: TextAlign.right,
-            style: const TextStyle(
-              fontFamily: "Cairo",
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              height: 20 / 14,
-              letterSpacing: 0,
-              color: AppColors.textSecondary,
-            ),
-          ),
+          AnimatedFadeSlide(
+              delay: const Duration(milliseconds: 250), child: description),
         ],
       ),
     );

@@ -1,44 +1,6 @@
+import 'package:customerapp/core/utils/app_style.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/colors.dart';
-
-// class TermsCheckbox extends StatefulWidget {
-//   const TermsCheckbox({super.key});
-
-//   @override
-//   State<TermsCheckbox> createState() => _TermsCheckboxState();
-// }
-
-// class _TermsCheckboxState extends State<TermsCheckbox> {
-//   bool isChecked = false;
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Row(
-//       textDirection: TextDirection.rtl,
-//       children: [
-//         Checkbox(
-//           value: isChecked,
-//           activeColor: AppColors.primary,
-//           onChanged: (value) {
-//             setState(() {
-//               isChecked = value!;
-//             });
-//           },
-//         ),
-//         const Expanded(
-//           child: Text(
-//             "لقد قرأت وأوافق على جميع الشروط والأحكام المذكورة أعلاه",
-//             textAlign: TextAlign.right,
-//             style: TextStyle(
-//               fontFamily: "Cairo",
-//               fontSize: 12,
-//             ),
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }
 
 class TermsCheckbox extends StatelessWidget {
   final bool value;
@@ -63,44 +25,18 @@ class TermsCheckbox extends StatelessWidget {
         Expanded(
           child: RichText(
             textAlign: TextAlign.end,
-            text: const TextSpan(
-              style: TextStyle(
-                fontFamily: "Cairo",
-                fontSize: 14,
-              ),
+            text: TextSpan(
               children: [
-                TextSpan(
+                const TextSpan(
                   text: "لقد قرأت وأوافق على جميع ",
-                  style: TextStyle(
-                    fontFamily: "Cairo",
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    height: 20 / 14,
-                    letterSpacing: 0,
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTextStyles.caption,
                 ),
                 TextSpan(
-                  text: "الشروط والأحكام",
-                  style: TextStyle(
-                    fontFamily: "Cairo",
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    height: 20 / 14,
-                    letterSpacing: 0,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                TextSpan(
+                    text: "الشروط والأحكام",
+                    style: AppTextStyles.subtitle.copyWith(fontSize: 12)),
+                const TextSpan(
                   text: " المذكورة أعلاه ",
-                  style: TextStyle(
-                    fontFamily: "Cairo",
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    height: 20 / 14,
-                    letterSpacing: 0,
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTextStyles.caption,
                 ),
               ],
             ),

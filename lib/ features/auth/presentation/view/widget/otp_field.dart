@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import 'otp_box.dart';
 
 class OtpField extends StatefulWidget {
-  const OtpField({super.key});
+  final Function(String code)? onChanged;
+
+  const OtpField({
+    super.key,
+    this.onChanged,
+  });
 
   @override
   State<OtpField> createState() => _OtpFieldState();
@@ -14,12 +19,17 @@ class _OtpFieldState extends State<OtpField> {
 
   @override
   void dispose() {
-    for (var c in controllers) c.dispose();
-    for (var f in focusNodes) f.dispose();
+    for (var c in controllers) {c.dispose();}
+    for (var f in focusNodes) {f.dispose();}
     super.dispose();
   }
 
   String get code => controllers.map((e) => e.text).join();
+  void _notifyParent() {
+    if (widget.onChanged != null) {
+      widget.onChanged!(code);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +40,9 @@ class _OtpFieldState extends State<OtpField> {
           controller: controllers[index],
           focusNode: focusNodes[index],
           nextFocus: index < 4 ? focusNodes[index + 1] : null,
+            onChanged: (_) {
+            _notifyParent(); 
+          },
         );
       }),
     );

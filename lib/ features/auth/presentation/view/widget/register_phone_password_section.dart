@@ -32,7 +32,8 @@ class PhonePasswordSection extends StatelessWidget {
         CustomTextField(
           controller: phone,
           focusNode: phoneFocus,
-          hint: "09X XXX XXXX",
+          hint: "9X XXX XXXX",
+          prefixText: "+963",
           prefixIcon: Icons.phone_android_rounded,
           keyboardType: TextInputType.phone,
           textInputAction: TextInputAction.next,
@@ -45,9 +46,7 @@ class PhonePasswordSection extends StatelessWidget {
             return null;
           },
         ),
-
         const SizedBox(height: 15),
-
         const Align(
           alignment: Alignment.centerRight,
           child: Text("كلمة المرور", style: AppTextStyles.subtitle),

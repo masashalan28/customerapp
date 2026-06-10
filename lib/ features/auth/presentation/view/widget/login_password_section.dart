@@ -32,7 +32,7 @@ class PasswordSection extends StatelessWidget {
                 style: AppTextStyles.subtitle,
               ),
             ),
-            Text("كلمة المرور", style: AppTextStyles.subtitle),
+           const  Text("كلمة المرور", style: AppTextStyles.subtitle),
           ],
         ),
         const SizedBox(height: 8),

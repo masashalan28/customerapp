@@ -19,8 +19,6 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
-      /// 🔥 Bottom ثابت
       bottomNavigationBar: TermsBottom(
         isAccepted: isAccepted,
         onChanged: (val) {
@@ -32,16 +30,16 @@ class _TermsAndConditionsPageState extends State<TermsAndConditionsPage> {
           Navigator.pushNamed(context, AppRouter.register);
         },
       ),
-
       body: const SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
+              physics:  BouncingScrollPhysics(),
             child: Column(
               children: [
                 SizedBox(height: 20),
                 TermsHeader(),
-                TermsBody(),
+                 TermsBody(),
               ],
             ),
           ),

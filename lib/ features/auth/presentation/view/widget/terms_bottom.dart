@@ -1,4 +1,5 @@
-
+import 'package:customerapp/%20features/auth/presentation/view/widget/terms_checkbox.dart';
+import 'package:customerapp/core/utils/app_style.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/colors.dart';
 
@@ -21,22 +22,7 @@ class TermsBottom extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            textDirection: TextDirection.rtl,
-            children: [
-              Checkbox(
-                value: isAccepted,
-                activeColor: AppColors.primary,
-                onChanged: (val) => onChanged(val!),
-              ),
-              const Expanded(
-                child: Text(
-                  "لقد قرأت وأوافق على الشروط والأحكام",
-                  textAlign: TextAlign.right,
-                ),
-              )
-            ],
-          ),
+          TermsCheckbox(value: isAccepted, onChanged: onChanged),
           const SizedBox(height: 10),
           SizedBox(
             width: double.infinity,
@@ -58,16 +44,8 @@ class TermsBottom extends StatelessWidget {
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 textDirection: TextDirection.rtl,
-                children:  [
-                  Text(
-                    "متابعة",
-                    style: TextStyle(
-                      fontFamily: "Cairo",
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.background,
-                    ),
-                  ),
+                children: [
+                  Text("متابعة", style: AppTextStyles.button),
                   SizedBox(width: 6),
                   Icon(
                     Icons.arrow_back,

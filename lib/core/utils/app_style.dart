@@ -25,6 +25,7 @@ class AppTextStyles {
     height: 28 / 18,
     color: AppColors.textPrimary,
   );
+  
   static const TextStyle body = TextStyle(
     fontFamily: "Cairo",
     fontSize: 18,
@@ -41,6 +42,7 @@ class AppTextStyles {
     letterSpacing: 0,
     color: AppColors.textSecondary2,
   );
+  
   static const TextStyle caption2 = TextStyle(
     fontFamily: "Cairo",
     fontSize: 14,
@@ -56,5 +58,13 @@ class AppTextStyles {
     height: 24 / 16,
     letterSpacing: 0,
     color: AppColors.background,
+  );
+   static const TextStyle hint = TextStyle(
+    fontFamily: "Cairo",
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    height: 20 / 14,
+    letterSpacing: 0,
+    color: AppColors.lastdarajeh,
   );
 }
